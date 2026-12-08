@@ -1,0 +1,39 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'fr.macgiver.partitionlumineuse'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'fr.macgiver.partitionlumineuse'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+
+    // Clé fixe : chaque nouvelle version s'installe par-dessus l'ancienne
+    signingConfigs {
+        maison {
+            storeFile rootProject.file('keystore/partition.keystore')
+            storePassword 'partition'
+            keyAlias 'partition'
+            keyPassword 'partition'
+        }
+    }
+
+    buildTypes {
+        debug { signingConfig signingConfigs.maison }
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.maison
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
